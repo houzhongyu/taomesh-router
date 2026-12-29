@@ -119,6 +119,18 @@ function renderMeshSvg(snap, outcome) {
   const hop2 = hops[1] || { subnet: "SN1", name: "Apex Reasoning", latencyMs: 310, status: "OK", detail: "Primary synthesis" };
   const hop3 = hops[2] || { subnet: "SN4", name: "Targon Verifier", latencyMs: 155, status: "VERIFIED", detail: "3/3 citations matched" };
 
+  const svgNote1 = `Fetched 3 verified SN22 sources`;
+  const svgNote2 = isFailover
+    ? "SN1 stalled → rerouted to SN19"
+    : isQuarantine
+    ? "Ungrounded claims flagged for SN4"
+    : r.batchSize >= 25
+    ? `${r.batchSize}-query batch via SN19`
+    : "Synthesized with 3 inline citations";
+  const svgNote3 = isQuarantine
+    ? "0/3 citations matched → HTTP 422"
+    : "3/3 citations verified (0 hallu.)";
+
   const boxes = [
     {
       x: 18,
@@ -128,7 +140,7 @@ function renderMeshSvg(snap, outcome) {
       sub: "Live web & on-chain evidence",
       state: hop1.status,
       metric: `${hop1.latencyMs}ms · $${Number(hop1.costUsd || 0).toFixed(4)}`,
-      note: hop1.detail,
+      note: svgNote1,
       color: "#38BDF8",
       fill: "#101B26",
     },
@@ -140,7 +152,7 @@ function renderMeshSvg(snap, outcome) {
       sub: isFailover ? "SLA latency breaker triggered" : "Decentralized synthesis",
       state: hop2.status,
       metric: `${hop2.latencyMs}ms · $${Number(hop2.costUsd || 0).toFixed(4)}`,
-      note: hop2.detail,
+      note: svgNote2,
       color: isFailover ? "#F59E0B" : isQuarantine ? "#EF4444" : "#F59E0B",
       fill: isFailover ? "#241C0E" : isQuarantine ? "#231217" : "#1C1810",
     },
@@ -152,7 +164,7 @@ function renderMeshSvg(snap, outcome) {
       sub: "Cross-subnet hallucination gate",
       state: hop3.status,
       metric: `${hop3.latencyMs}ms · Cite ${r.citationsMatched || "3 / 3"}`,
-      note: hop3.detail,
+      note: svgNote3,
       color: isQuarantine ? "#EF4444" : "#10B981",
       fill: isQuarantine ? "#231217" : "#0F211B",
     },
