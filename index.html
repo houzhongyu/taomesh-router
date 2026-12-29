@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaoMesh Router — Multi-Subnet Decentralized AI Inference Gateway for Bittensor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-wrap">
+          <div class="brand-icon" aria-hidden="true">TM</div>
+          <div>
+            <div class="brand-title">
+              <h1>TaoMesh Router</h1>
+              <span class="track-pill">Bittensor Track 3 · Build with Subnets</span>
+            </div>
+            <p class="brand-sub">
+              SN22 Retrieval → SN1 / SN19 SLA Failover → SN4 Citation Verifier · OpenAI-Compatible Gateway
+            </p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div id="runtimeBadge" class="runtime-badge runtime-sim">
+            <span class="dot"></span>
+            <span id="runtimeBadgeText">BROWSER MESH ROUTER</span>
+          </div>
+          <button id="btnResetMesh" class="btn-secondary" type="button">Reset Mesh</button>
+        </div>
+      </header>
+
+      <section class="panel scenario-panel">
+        <div class="scenario-head">
+          <span class="section-label">MULTI-SUBNET ORCHESTRATION SCENARIOS</span>
+          <span class="hint-text">Test cross-subnet retrieval, latency failover, hallucination quarantine &amp; cost arbitrage</span>
+        </div>
+        <div id="scenarioButtons" class="scenario-grid" role="tablist">
+          <button class="scenario-btn is-active" data-scenario="multi_subnet_research" role="tab" aria-selected="true" type="button">
+            1. 3-Subnet Grounded Brief (200)
+          </button>
+          <button class="scenario-btn" data-scenario="latency_sla_failover" role="tab" aria-selected="false" type="button">
+            2. SN1 Stall → SN19 Failover (200)
+          </button>
+          <button class="scenario-btn" data-scenario="hallucination_quarantine" role="tab" aria-selected="false" type="button">
+            3. Hallucination Blocked (422)
+          </button>
+          <button class="scenario-btn" data-scenario="cost_optimized_batch" role="tab" aria-selected="false" type="button">
+            4. 50-Query Cost Arbitrage (200)
+          </button>
+        </div>
+        <p id="scenarioDesc" class="scenario-desc"></p>
+      </section>
+
+      <section class="kpi-grid">
+        <article id="kpiRouteCard" class="kpi-card kpi-gold">
+          <span class="kpi-label">ACTIVE SUBNET PATH</span>
+          <strong id="kpiRoute" class="kpi-val">SN22 → SN1 → SN4</strong>
+          <span id="kpiRouteSub" class="kpi-sub">OpenAI /v1/chat/completions</span>
+        </article>
+        <article id="kpiLatencyCard" class="kpi-card kpi-sky">
+          <span class="kpi-label">END-TO-END LATENCY</span>
+          <strong id="kpiLatency" class="kpi-val">690 ms</strong>
+          <span id="kpiLatencySub" class="kpi-sub">Within 900ms SLA budget</span>
+        </article>
+        <article id="kpiCiteCard" class="kpi-card kpi-emerald">
+          <span class="kpi-label">SN4 CITATION CHECK</span>
+          <strong id="kpiCite" class="kpi-val">3 / 3 PASS</strong>
+          <span id="kpiCiteSub" class="kpi-sub">0 hallucinated claims</span>
+        </article>
+        <article id="kpiSaveCard" class="kpi-card kpi-gold">
+          <span class="kpi-label">VS CENTRALIZED API</span>
+          <strong id="kpiSave" class="kpi-val">65.4% SAVED</strong>
+          <span id="kpiSaveSub" class="kpi-sub">Decentralized Bittensor routing</span>
+        </article>
+      </section>
+
+      <section id="statusBanner" class="status-banner is-ok">
+        <span id="statusPill" class="status-pill">MULTI_SUBNET_VERIFIED</span>
+        <span id="statusMsg" class="status-msg">Initializing TaoMesh multi-subnet router...</span>
+      </section>
+
+      <section class="panel diagram-panel">
+        <div class="panel-head">
+          <h2>3-Subnet Execution Mesh &amp; Verification Pipeline</h2>
+          <span class="mono-tag">SN22 Desearch → SN1 Apex / SN19 Nineteen → SN4 Targon</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="meshSvg" viewBox="0 0 1120 264" width="100%" role="img" aria-label="TaoMesh 3-subnet orchestration graph"></svg>
+        </div>
+      </section>
+
+      <section class="workbench-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Live Multi-Subnet Routing Console</h2>
+            <span class="mono-tag">Drop-in OpenAI Proxy</span>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span>Research / Analytics Workload</span>
+              <select id="selectPrompt">
+                <option value="defi_liquidity">DeFi TVL &amp; Subnet Risk</option>
+                <option value="dev_audit_rag">Solidity Audit Synthesis</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>SLA Latency Budget (ms)</span>
+              <input id="inputSla" type="number" step="50" min="400" max="2000" value="900" />
+            </label>
+            <label class="field">
+              <span>SN1 Apex Miner Health</span>
+              <select id="selectSn1">
+                <option value="healthy">Healthy (310ms)</option>
+                <option value="stall">Stall >2.4s (SN19 Failover)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Batch Query Multiplier</span>
+              <select id="selectBatch">
+                <option value="1">1 query (Interactive)</option>
+                <option value="50">50 queries (Batch SN19)</option>
+              </select>
+            </label>
+          </div>
+          <label class="toggle-row">
+            <input id="checkHallucination" type="checkbox" />
+            <span>Inject ungrounded fabricated claims (triggers SN4 Targon HTTP 422 quarantine)</span>
+          </label>
+          <div class="action-row">
+            <button id="btnRouteQuery" class="btn-primary" type="button">Route Across Subnets</button>
+            <button id="btnTestFailover" class="btn-amber" type="button">Test SN19 Failover</button>
+            <button id="btnTestQuarantine" class="btn-danger" type="button">Test 422 Quarantine</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>OpenAI Completion &amp; Proof Receipt</h2>
+            <div class="pill-pair">
+              <span id="httpBadge" class="http-pill http-200">HTTP 200 OK</span>
+              <span id="meshTag" class="safe-tag">Citations Grounded</span>
+            </div>
+          </div>
+          <div id="checksGrid" class="checks-row"></div>
+          <pre id="receiptPre" class="receipt-pre"></pre>
+        </article>
+      </section>
+
+      <section class="tables-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Active Subnet Hop Breakdown</h2>
+            <span id="hopCountPill" class="mono-tag">3 hops</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subnet / Role</th>
+                  <th>Latency / Cost</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="hopTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Recent Routed Requests</h2>
+            <span id="histCountPill" class="mono-tag">1 routed</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Request / Path</th>
+                  <th>Latency</th>
+                  <th>Saved</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="histTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel code-panel">
+        <div class="panel-head">
+          <div class="tab-bar">
+            <button id="tabClient" class="tab-btn is-active" type="button">OpenAI Drop-In Client (/v1/chat/completions)</button>
+            <button id="tabGateway" class="tab-btn" type="button">Bittensor Chutes/Corcel Gateway Adapter</button>
+          </div>
+          <button id="btnCopyCode" class="btn-secondary" type="button">Copy Snippet</button>
+        </div>
+        <pre id="codeBlock" class="code-pre"></pre>
+        <div class="cli-footer">
+          <span>Start OpenAI Proxy:</span>
+          <code>npm start</code>
+          <span>Verify 6 Mesh Tests:</span>
+          <code>npm test</code>
+          <span>Live Subnet Key (Optional):</span>
+          <code>TAOMESH_CHUTES_KEY=... npm start</code>
+        </div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

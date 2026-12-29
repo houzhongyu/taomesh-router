@@ -1,0 +1,19 @@
+{
+  "name": "taomesh-router",
+  "version": "1.0.0",
+  "description": "TaoMesh Router — Multi-subnet Bittensor AI inference & verifiable research gateway (Track 3: Build with Subnets) with OpenAI-compatible /v1/chat/completions routing, SLA latency failover, and cross-subnet hallucination guardrails.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/taomesh.test.mjs"
+  },
+  "keywords": [
+    "bittensor",
+    "multi-subnet",
+    "decentralized-ai",
+    "openai-compatible",
+    "inference-router",
+    "fact-verification"
+  ],
+  "license": "MIT"
+}
